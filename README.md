@@ -14,3 +14,5 @@ python run.py       # open http://127.0.0.1:5000
 pytest --cov=app tests/
 pylint app
 ```
+
+Developed by Divya Vijay Lohar.
