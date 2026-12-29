@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h3>Student enquiries</h3>
+<form method="post" class="row g-2 mb-4">
+<div class="col-md"><input name="name" class="form-control" placeholder="Student name" required></div>
+<div class="col-md"><input name="phone" class="form-control" placeholder="Phone (10 digits)" required></div>
+<div class="col-md"><select name="course_id" class="form-select">{% for v, t in courses %}<option value="{{ v }}">{{ t }}</option>{% endfor %}</select></div>
+<div class="col-md-auto"><button class="btn btn-primary">Add enquiry</button></div></form>
+<table class="table table-striped"><thead><tr><th>Name</th><th>Phone</th><th>Course</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.phone }}</td><td>{{ r.course }}</td><td>{{ r.status }}</td><td>{{ r.created_on }}</td>
+<td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('edu.followups', eid=r.id) }}">Follow-ups</a>
+{% if r.status != 'Admitted' %}<form method="post" class="d-inline" action="{{ url_for('edu.admit', eid=r.id) }}"><button class="btn btn-sm btn-success">Admit</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table>{% endblock %}

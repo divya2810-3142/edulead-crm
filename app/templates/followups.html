@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h3>Follow-ups: {{ enq.name }} ({{ enq.phone }})</h3>
+<form method="post" class="row g-2 mb-4">
+<div class="col-md-3"><input type="date" name="due_date" class="form-control" required></div>
+<div class="col-md"><input name="note" class="form-control" placeholder="Note (e.g. call about batch timing)" required></div>
+<div class="col-md-auto"><button class="btn btn-primary">Schedule</button></div></form>
+<table class="table"><thead><tr><th>Due</th><th>Note</th><th>Status</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.due_date }}</td><td>{{ r.note }}</td><td>{{ 'Done' if r.done else 'Pending' }}</td>
+<td>{% if not r.done %}<form method="post" action="{{ url_for('edu.followup_done', fid=r.id) }}"><button class="btn btn-sm btn-success">Done</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table>
+<a href="{{ url_for('edu.enquiries') }}">Back to enquiries</a>{% endblock %}

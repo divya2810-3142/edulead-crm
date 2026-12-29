@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h3>Welcome, {{ session.name }}</h3>
+<div class="row mb-4">{% for k, v in stats.items() %}<div class="col-md-4"><div class="card p-3 mb-2"><div class="text-muted">{{ k }}</div><h3>{{ v }}</h3></div></div>{% endfor %}</div>
+<h5>Follow-up reminders (due today or overdue)</h5>
+{% if due %}<table class="table"><thead><tr><th>Due</th><th>Student</th><th>Phone</th><th>Note</th><th></th></tr></thead><tbody>
+{% for d in due %}<tr><td>{{ d.due_date }}</td><td>{{ d.name }}</td><td>{{ d.phone }}</td><td>{{ d.note }}</td>
+<td><form method="post" action="{{ url_for('edu.followup_done', fid=d.id) }}"><button class="btn btn-sm btn-success">Done</button></form></td></tr>{% endfor %}</tbody></table>
+{% else %}<p class="text-muted">No follow-ups are due.</p>{% endif %}{% endblock %}

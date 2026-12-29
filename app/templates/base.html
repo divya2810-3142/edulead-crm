@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>EduLead</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head><body>
+<nav class="navbar navbar-dark bg-dark px-3 flex-wrap"><a class="navbar-brand" href="{{ url_for('edu.home') }}">EduLead</a>
+{% if session.user_id %}<div class="text-white small">
+{% if session.role == 'admin' %}<a class="text-white me-2" href="{{ url_for('edu.counsellors') }}">Counsellors</a><a class="text-white me-2" href="{{ url_for('edu.courses') }}">Courses</a>{% endif %}
+<a class="text-white me-2" href="{{ url_for('edu.enquiries') }}">Enquiries</a><a class="text-white me-2" href="{{ url_for('edu.fees') }}">Fees</a>
+{{ session.name }} ({{ session.role }}) <a class="btn btn-sm btn-outline-light ms-2" href="{{ url_for('edu.logout') }}">Logout</a></div>{% endif %}</nav>
+<div class="container my-4">{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% block body %}{% endblock %}</div></body></html>
